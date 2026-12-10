@@ -21,6 +21,10 @@ public class EditorManager : MonoBehaviour
     [SerializeField] private GameObject selectedPrefab;
     private GameObject currentObject;
 
+    // Object Selection and Movement
+    private PlacableObject selectedObject;
+    private bool isMoving;
+
     private EditorState currentState = EditorState.Neutral;
 
     private void Awake()
@@ -54,13 +58,11 @@ public class EditorManager : MonoBehaviour
         }
 
         Vector2 mousePosition = Mouse.current.position.ReadValue();
-        Debug.Log($"Mouse Position: {mousePosition}");
         Ray ray = mainCamera.ScreenPointToRay(mousePosition);
 
         if (Physics.Raycast(ray, out RaycastHit hitInfo, rayDistance, groundLayer))
         {
             position = hitInfo.point;
-            Debug.Log($"RaycastHit Position: {position}");
             return true;
         }
 
@@ -107,11 +109,89 @@ public class EditorManager : MonoBehaviour
         currentObject = null;
         selectedPrefab = null;
         ChangeState(EditorState.Neutral);
+        Debug.Log("Object placement confirmed. Returning to Neutral state.");
+    }
+
+    // Get the PlacableObject under the mouse cursor
+    private PlacableObject GetObjectUnderMouse()
+    {
+        if (mainCamera == null || Mouse.current == null)
+        {
+            return null;
+        }
+
+        Vector2 mousePosition = Mouse.current.position.ReadValue();
+        Ray ray = mainCamera.ScreenPointToRay(mousePosition);
+
+        if (Physics.Raycast(ray, out RaycastHit hitInfo, rayDistance))
+        {
+            return hitInfo.collider.GetComponentInParent<PlacableObject>();
+        }
+
+        return null;
+    }
+
+    private void Movement()
+    {
+        if (Mouse.current == null)
+        {
+            return;
+        }
+
+        //Select object under mouse
+        if (!isMoving && Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            selectedObject = GetObjectUnderMouse();
+            if (selectedObject == null)
+            {
+                ChangeState(EditorState.Neutral);
+                return;
+            }
+            isMoving = true;
+        }
+
+        //Move selected object with mouse
+        if (isMoving && Mouse.current.leftButton.isPressed)
+        {
+            if (GetMouseWorldPosition(out Vector3 position))
+            {
+                selectedObject.transform.position = position;
+            }
+        }
+
+        //Release object
+        if (isMoving && Mouse.current.leftButton.wasReleasedThisFrame)
+        {
+            isMoving = false;
+            selectedObject = null;
+        }
     }
 
     // Update is called once per frame
     private void Update()
     {
+        // Temporarily handle object creation and placement
+        if (Keyboard.current != null)
+        {
+            if (Keyboard.current.cKey.wasPressedThisFrame)
+            {
+                ChangeState(EditorState.Creating);
+                Debug.Log("Switched to Creating state");
+            }
+            if (Keyboard.current.mKey.wasPressedThisFrame)
+            {
+                ChangeState(EditorState.Moving);
+                Debug.Log("Switched to Moving state");
+            }
+            if (Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                ChangeState(EditorState.Neutral);
+                Debug.Log("Switched to Neutral state");
+            }
+        }
+        
+        
+        
         if (currentState == EditorState.Creating)
         {
             UpdatePlacementPosition();
@@ -120,6 +200,10 @@ public class EditorManager : MonoBehaviour
             {
                 ConfirmPlacement();
             }
+        }
+        if (currentState == EditorState.Moving)
+        {
+            Movement();
         }
     }
 }
