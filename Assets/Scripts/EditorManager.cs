@@ -17,13 +17,23 @@ public class EditorManager : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float rayDistance = 1000f;
 
-    // Object Creation
+    /// <summary>
+    /// Object Creation
+    /// </summary>
     [SerializeField] private GameObject selectedPrefab;
     private GameObject currentObject;
 
-    // Object Selection and Movement
+    /// <summary>
+    /// Object Selection and Movement
+    /// </summary>
     private PlacableObject selectedObject;
     private bool isMoving;
+
+    /// <summary>
+    /// Object Rotation
+    /// </summary>
+    [SerializeField] private float rotationSpeed = 0.5f;
+    private Vector2 lastMousePosition;
 
     private EditorState currentState = EditorState.Neutral;
 
@@ -131,6 +141,7 @@ public class EditorManager : MonoBehaviour
         return null;
     }
 
+    // Handle the movement of the selected object based on mouse input
     private void Movement()
     {
         if (Mouse.current == null)
@@ -167,6 +178,41 @@ public class EditorManager : MonoBehaviour
         }
     }
 
+    // Rotate the selected object based on mouse movement  
+    private void Rotation()
+    {
+        if (Mouse.current == null)
+        {
+            return;
+        }
+
+        Vector2 mousePosition = Mouse.current.position.ReadValue();
+
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            PlacableObject clickedObject = GetObjectUnderMouse();
+
+            if (clickedObject == null)
+            {
+                ChangeState(EditorState.Neutral);
+                selectedObject = null;
+                return;
+            }
+
+            selectedObject = clickedObject;
+            lastMousePosition = mousePosition;
+            return;
+        }
+
+        if (selectedObject != null)
+        {
+            float mouseDeltaX = mousePosition.x - lastMousePosition.x;
+
+            selectedObject.transform.Rotate(0f, mouseDeltaX * rotationSpeed, 0f);
+            lastMousePosition = mousePosition;
+        }
+    }
+
     // Update is called once per frame
     private void Update()
     {
@@ -182,6 +228,11 @@ public class EditorManager : MonoBehaviour
             {
                 ChangeState(EditorState.Moving);
                 Debug.Log("Switched to Moving state");
+            }
+            if (Keyboard.current.rKey.wasPressedThisFrame)
+            {
+                ChangeState(EditorState.Rotating);
+                Debug.Log("Switched to Rotating state");
             }
             if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {
@@ -204,6 +255,10 @@ public class EditorManager : MonoBehaviour
         if (currentState == EditorState.Moving)
         {
             Movement();
+        }
+        if (currentState == EditorState.Rotating)
+        {
+            Rotation();
         }
     }
 }
