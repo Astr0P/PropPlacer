@@ -22,6 +22,8 @@ public class EditorManager : MonoBehaviour
     [SerializeField] private float rotationSpeed = 0.5f;
     public float RotationSpeed => rotationSpeed;
 
+    [SerializeField] private DeletionPanelController deletionPanelController;
+
     private IEditorState currentState;
 
     private void Awake()
@@ -38,7 +40,7 @@ public class EditorManager : MonoBehaviour
     
     private void Start()
     {
-        CreateObject(selectedPrefab);
+        SetNeutralState();
     }
 
     public void ChangeState(IEditorState newState)
@@ -71,7 +73,7 @@ public class EditorManager : MonoBehaviour
 
     public void SetDeletingState()
     {
-        ChangeState(new DeletingState());
+        ChangeState(new DeletingState(deletionPanelController));
     }
 
     // Get mouse position in world space based on the current state
@@ -128,40 +130,25 @@ public class EditorManager : MonoBehaviour
         return null;
     }
 
+    public void ConfirmCurrentDeletion()
+    {
+        if (currentState is DeletingState deletingState)
+        {
+            deletingState.ConfirmDeletion(this);
+        }
+    }
+
+    public void CancelCurrentDeletion()
+    {
+        if (currentState is DeletingState deletingState)
+        {
+            deletingState.CancelDeletion();
+        }
+    }
+
     // Update is called once per frame
     private void Update()
     {
-        // Temporarily handle object creation and placement
-        if (Keyboard.current != null)
-        {
-            if (Keyboard.current.cKey.wasPressedThisFrame)
-            {
-                CreateObject(selectedPrefab);
-                Debug.Log("Switched to Creating state");
-            }
-            if (Keyboard.current.mKey.wasPressedThisFrame)
-            {
-                ChangeState(new MovingState());
-                Debug.Log("Switched to Moving state");
-            }
-            if (Keyboard.current.rKey.wasPressedThisFrame)
-            {
-                ChangeState(new RotatingState());
-                Debug.Log("Switched to Rotating state");
-            }
-            if (Keyboard.current.dKey.wasPressedThisFrame)
-            {
-                ChangeState(new DeletingState());
-                Debug.Log("Switched to Deleting state");
-            }
-            if (Keyboard.current.escapeKey.wasPressedThisFrame)
-            {
-                ChangeState(new NeutralState());
-                Debug.Log("Switched to Neutral state");
-            }
-        }
-        
         currentState?.Execute(this);
-
     }
 }

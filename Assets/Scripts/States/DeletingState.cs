@@ -7,6 +7,8 @@ public class DeletingState : IEditorState
     private PlaceableObject selectedObject;
     private bool isAwaitingConfirmation;
 
+    private DeletionPanelController deletionPanelController;
+
     public void Enter(EditorManager editorManager)
     {
         isAwaitingConfirmation = false;
@@ -34,9 +36,13 @@ public class DeletingState : IEditorState
                 return;
             }
             isAwaitingConfirmation = true;
-
-            Debug.Log($"Are you sure you want to delete {selectedObject.name}? Press 'Y' to confirm or 'N' to cancel.");
+            deletionPanelController.ShowPanel();
         }
+    }
+
+    public DeletingState(DeletionPanelController deletionPanelController)
+    {
+        this.deletionPanelController = deletionPanelController;
     }
 
     public void ConfirmDeletion(EditorManager editorManager)
@@ -47,6 +53,8 @@ public class DeletingState : IEditorState
         }
 
         Object.Destroy(selectedObject.gameObject);
+        deletionPanelController.HidePanel();
+
         editorManager.ChangeState(new NeutralState());
     }
 
@@ -54,6 +62,8 @@ public class DeletingState : IEditorState
     {
         selectedObject = null;
         isAwaitingConfirmation = false;
+
+        deletionPanelController.HidePanel();
     }
 
     public void Exit(EditorManager editorManager)

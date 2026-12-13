@@ -14,20 +14,26 @@ public class MenuController : MonoBehaviour
 
     private bool isOpen;
 
+    [SerializeField] private TMPro.TextMeshProUGUI toggleButtonText;
+
     private void Start()
     {
         isOpen = false;
+        toggleButtonText.text = "▲";
 
         Vector2 position = menuContent.anchoredPosition;
         position.y = closedPositionY;
         menuContent.anchoredPosition = position;
     }
 
+    // Toggle the menu open or closed
     public void ToggleMenu()
     {
         isOpen = !isOpen;
 
         float targetPositionY = isOpen ? openPositionY : closedPositionY;
         LeanTween.moveY(menuContent, targetPositionY, animationDuration).setEaseInOutCubic();
+
+        toggleButtonText.text = isOpen ? "▼" : "▲";
     }
 }
