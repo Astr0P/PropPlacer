@@ -750,7 +750,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   rayDistance: 1000
-  selectedPrefab: {fileID: 7426960286157947188, guid: 3a847636d802dbe4aba3fcf00a174836, type: 3}
+  selectedPrefab: {fileID: 3877584844783279889, guid: d93dc2c447ae23f4f96b71396bc8e345, type: 3}
+  rotationSpeed: 0.5
 --- !u!4 &2030998917
 Transform:
   m_ObjectHideFlags: 0
