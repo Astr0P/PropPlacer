@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_Text_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 9d0c30bc0a47b404fbe536168d31a650, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 30484193280
+    m_Localized: Create
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77288431616
+    m_Localized: Move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 127909486592
+    m_Localized: Rotate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 174776639488
+    m_Localized: Delete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 230372139008
+    m_Localized: Confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 306125463552
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 347787485184
+    m_Localized: Are you sure you want to delete this object?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 541606273024
+    m_Localized: Cushion Chair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 673269669888
+    m_Localized: Table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 731339808768
+    m_Localized: Bed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 819667656704
+    m_Localized: Bookcase
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
