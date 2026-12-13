@@ -59,6 +59,22 @@ MonoBehaviour:
     m_Key: _bookcaseClosed
     m_Metadata:
       m_Items: []
+  - m_Id: 22273356455936
+    m_Key: _bedDouble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22340100415488
+    m_Key: _bookcaseClosedWide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22494408859648
+    m_Key: _chair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22559907110912
+    m_Key: _desk
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

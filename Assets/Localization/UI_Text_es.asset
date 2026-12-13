@@ -62,6 +62,22 @@ MonoBehaviour:
     m_Localized: "Librer\xEDa"
     m_Metadata:
       m_Items: []
+  - m_Id: 22273356455936
+    m_Localized: Cama doble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22340100415488
+    m_Localized: "Librer\xEDa ancha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22494408859648
+    m_Localized: Silla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22559907110912
+    m_Localized: Escritorio
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
