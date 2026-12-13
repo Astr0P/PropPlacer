@@ -54,6 +54,26 @@ public class EditorManager : MonoBehaviour
         currentState.Enter(this);
     }
 
+    public void SetNeutralState()
+    {
+        ChangeState(new NeutralState());
+    }
+
+    public void SetMovingState()
+    {
+        ChangeState(new MovingState());
+    }
+
+    public void SetRotatingState()
+    {
+        ChangeState(new RotatingState());
+    }
+
+    public void SetDeletingState()
+    {
+        ChangeState(new DeletingState());
+    }
+
     // Get mouse position in world space based on the current state
     public bool GetMouseWorldPosition(out Vector3 position)
     {
