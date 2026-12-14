@@ -78,6 +78,10 @@ MonoBehaviour:
     m_Localized: Desk
     m_Metadata:
       m_Items: []
+  - m_Id: 229902375706624
+    m_Localized: Customize
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

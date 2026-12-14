@@ -16,6 +16,10 @@ public class EditorManager : MonoBehaviour
 
     public GameObject SelectedPrefab => selectedPrefab;
 
+    [SerializeField] private Material nuevoMaterial;
+
+    public Material NuevoMaterial => nuevoMaterial;
+
     /// <summary>
     /// Object Rotation Speed
     /// </summary>
@@ -23,6 +27,7 @@ public class EditorManager : MonoBehaviour
     public float RotationSpeed => rotationSpeed;
 
     [SerializeField] private DeletionPanelController deletionPanelController;
+    [SerializeField] private CustomizeMenuController customizeMenuController;
 
     private IEditorState currentState;
 
@@ -109,6 +114,17 @@ public class EditorManager : MonoBehaviour
 
         selectedPrefab = prefab;
         ChangeState(new CreatingState());
+    }
+
+    public void PaintObject(Material material)
+    {
+        if (material == null)
+        {
+            return;
+        }
+
+        nuevoMaterial = material;
+        ChangeState(new CustomState());
     }
 
     // Get the PlaceableObject under the mouse cursor

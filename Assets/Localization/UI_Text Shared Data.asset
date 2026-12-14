@@ -75,6 +75,10 @@ MonoBehaviour:
     m_Key: _desk
     m_Metadata:
       m_Items: []
+  - m_Id: 229902375706624
+    m_Key: _customize
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
